@@ -1,7 +1,5 @@
 # Phân tích và thiết kế: báo cáo chi tiêu theo cây danh mục
 
-Bản tham khảo có hỗ trợ AI. Mã chính và phân tích của bản nộp AI-0 cần do người học tự thực hiện. Nghiên cứu JSON thuộc mức AI-1.
-
 ## 1. Input / Output
 
 Danh mục có dạng tuple `(tên, danh_sách)`. Tên là chuỗi. Mỗi phần tử trong danh sách là số nguyên hoặc tuple danh mục con.
