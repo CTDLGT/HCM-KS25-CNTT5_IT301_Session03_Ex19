@@ -17,22 +17,45 @@ def normalize(name):
 
 def category_total(category):
     """Tổng tiền của danh mục (tên, list phần tử); mỗi phần tử là số tiền hoặc danh mục con; số âm là hoàn tiền."""
-    raise NotImplementedError
+    _, items = category
+    total = 0
+    for item in items:
+        if isinstance(item, tuple):
+            total += category_total(item)
+        else:
+            total += item
+    return total
 
 
 def report_lines(category, level=0):
     """List dòng báo cáo: mỗi danh mục một dòng "<thụt lề><tên>: <tổng>đ", thụt 2 dấu cách mỗi cấp, danh mục cha đứng trước danh mục con."""
-    raise NotImplementedError
+    name, items = category
+    indent = "  " * level
+    total = category_total(category)
+    lines = [f"{indent}{name}: {money(total)}đ"]
+    for item in items:
+        if isinstance(item, tuple):
+            lines.extend(report_lines(item, level + 1))
+    return lines
 
 
 def find_path(category, name):
     """Đường dẫn "Gốc > ... > Danh mục" tới danh mục đầu tiên (theo thứ tự báo cáo) có tên trùng name sau khi chuẩn hóa; không có thì None."""
-    raise NotImplementedError
+    category_name, items = category
+    target = normalize(name)
+    if normalize(category_name) == target:
+        return category_name
+    for item in items:
+        if isinstance(item, tuple):
+            path = find_path(item, target)
+            if path is not None:
+                return f"{category_name} > {path}"
+    return None
 
 
 def category_report(category):
     """Toàn bộ báo cáo dưới dạng một chuỗi nhiều dòng."""
-    raise NotImplementedError
+    return "\n".join(report_lines(category))
 
 
 if __name__ == "__main__":
